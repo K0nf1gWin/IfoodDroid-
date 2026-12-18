@@ -1,26 +1,28 @@
 # IfoodDroid
 
-App Android pessoal para controlar os ganhos das entregas: registra cada turno e mostra quanto falta para a meta do mês.
+App Android pessoal para quem faz entregas de scooter elétrica (feito para a M10 Brabinha 1000W): mede o turno pelo GPS, registra cada corrida e mostra lucro, custos, metas e os melhores horários.
 
-> Projeto pessoal, sem ligação com o iFood. Não acessa a conta nem o app do iFood: você anota os valores à mão depois de cada turno.
+> Projeto pessoal, sem ligação com o iFood. Não lê a conta nem o app do iFood: você toca em "+ Corrida" e digita o valor que o iFood mostrou.
 
-## O que faz
+## Telas
 
-- **Novo turno:** data, turno (Almoço / Tarde / Noite), horas, entregas, ganhos do iFood, gorjetas, km e observações.
-- **Resumo do mês:** total ganho, % da meta, quanto falta, quanto sobra livre depois da reserva de desgaste, R$/hora, R$/entrega, horas e km.
-- **Qual turno rende mais:** R$/hora de cada turno, com estrela no melhor.
-- **Ajustes:** meta livre (padrão R$ 1.300) e reserva de desgaste (padrão R$ 100).
-- **Exportar:** botão de compartilhar gera um CSV (separado por `;`) para abrir na planilha.
-- Tudo fica salvo só no celular.
+- **Online:** botão "Ficar online" liga o GPS (com notificação fixa), conta o tempo e os km. A cada entrega, "+ Corrida" com o valor e a gorjeta; o app guarda a hora, os km desde a corrida anterior e o lugar. Mostra ganho, custo da M10, lucro, R$/hora e a meta do dia ao vivo. "Ficar offline" salva o turno.
+- **Resumo:** lucro do mês, quanto falta para a meta e quantas horas faltam no seu ritmo, de onde vem e para onde vai o dinheiro (ganhos, energia, desgaste, custos fixos), metas do dia, da semana e do mês.
+- **Análise:** preço médio das corridas (média, mediana, por km, curtas/médias/longas), melhores horários por dia da semana e hora, gráfico por hora do dia, por dia da semana, por turno, e as regiões onde mais saiu corrida (abre no mapa).
+- **Turnos:** histórico com lucro e R$/hora de cada turno; dá para lançar ou corrigir turnos à mão.
+- **Ajustes:** meta de lucro do mês, dias por semana, e os custos da scooter: bateria (60V × 20Ah = 1,2 kWh), autonomia real, tarifa da luz, desgaste por km e custos fixos.
+
+Tudo fica salvo só no celular. O botão de compartilhar exporta turnos e corridas em CSV.
 
 ## Como instalar
 
 1. Abra a aba **Releases** deste repositório no celular.
 2. Baixe o `IfoodDroid.apk` da versão mais recente.
 3. Abra o arquivo e permita "instalar apps desconhecidos" quando o Android pedir.
+4. Na primeira vez que ficar online, permita a localização **"Durante o uso do app"** e as notificações.
 
 Cada push na branch `main` gera um APK novo pelo GitHub Actions.
 
 ## Tecnologia
 
-Kotlin + Jetpack Compose (Material 3), minSdk 26 (Android 8).
+Kotlin + Jetpack Compose (Material 3), GPS pelo `LocationManager` do Android (sem Google Play Services), minSdk 26 (Android 8).

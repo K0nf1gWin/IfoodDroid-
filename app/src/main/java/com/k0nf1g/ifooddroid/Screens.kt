@@ -48,7 +48,7 @@ fun ResumoScreen(shifts: List<Shift>, settings: Settings) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Lucro do mês", style = MaterialTheme.typography.labelLarge)
-                Text(m.lucro.reais(), fontSize = 32.sp, fontWeight = FontWeight.Bold,
+                Text(m.lucro.reais(), style = Painel, fontSize = 44.sp,
                     color = if (m.lucro >= 0) Verde else IfoodRed)
                 GoalBar("Meta do mês", m.lucro, settings.metaLivre)
                 Text(if (falta > 0) "Faltam ${falta.reais()}" else "Meta batida! 🎉", fontWeight = FontWeight.SemiBold)
@@ -158,7 +158,7 @@ fun AnaliseScreen(shifts: List<Shift>, rides: List<Ride>, settings: Settings) {
                             LinearProgressIndicator(
                                 progress = { (v.porHora / max).toFloat() },
                                 modifier = Modifier.weight(1f).height(8.dp),
-                                color = IfoodRed
+                                color = Poste, trackColor = Faixa
                             )
                             Text(v.porHora.reais(), Modifier.width(92.dp).padding(start = 8.dp), fontSize = 13.sp)
                         }
@@ -199,7 +199,7 @@ fun AnaliseScreen(shifts: List<Shift>, rides: List<Ride>, settings: Settings) {
                     try { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) } catch (e: Exception) { }
                 }) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Place, null, tint = IfoodRed)
+                        Icon(Icons.Default.Place, null, tint = Poste)
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text("Região ${i + 1}: ${r.corridas} corridas", fontWeight = FontWeight.SemiBold)
@@ -319,7 +319,7 @@ fun AjustesScreen(settings: Settings, onChange: (Settings) -> Unit) {
 
         Button(
             onClick = { onChange(preview); salvo = true },
-            colors = ButtonDefaults.buttonColors(containerColor = IfoodRed),
+            colors = ButtonDefaults.buttonColors(containerColor = Poste, contentColor = Asfalto),
             modifier = Modifier.fillMaxWidth()
         ) { Text(if (salvo) "Salvo ✓" else "Salvar ajustes") }
 
@@ -399,7 +399,7 @@ fun ShiftDialog(
         dismissButton = {
             Row {
                 if (onDelete != null) {
-                    TextButton(onClick = { confirmDelete = true }) { Text("Excluir", color = IfoodRed) }
+                    TextButton(onClick = { confirmDelete = true }) { Text("Excluir", color = Alerta) }
                 }
                 TextButton(onClick = onDismiss) { Text("Cancelar") }
             }
@@ -411,7 +411,7 @@ fun ShiftDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Excluir turno?") },
             text = { Text("O turno e as corridas dele serão apagados. Isso não pode ser desfeito.") },
-            confirmButton = { TextButton(onClick = onDelete) { Text("Excluir", color = IfoodRed) } },
+            confirmButton = { TextButton(onClick = onDelete) { Text("Excluir", color = Alerta) } },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancelar") } }
         )
     }
